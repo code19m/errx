@@ -1,0 +1,26 @@
+name: Bug report
+description: Something in errx does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Show a small program that reproduces the problem, and say what you expected instead.
+      render: go
+    validations:
+      required: true
+  - type: input
+    id: errx-version
+    attributes:
+      label: errx version
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: Go version
+      description: The output of `go version`.
+    validations:
+      required: true

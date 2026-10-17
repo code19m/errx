@@ -1,0 +1,62 @@
+# Configuration for golangci-lint v2: https://golangci-lint.run/docs/configuration/
+version: "2"
+
+linters:
+  # standard: errcheck, govet, ineffassign, staticcheck, unused.
+  default: standard
+  enable:
+    - errorlint
+    - gocritic
+    - godot
+    - misspell
+    - modernize
+    - nolintlint
+    - perfsprint
+    - revive
+    - testableexamples
+    - thelper
+    - unconvert
+    - unparam
+    - usestdlibvars
+
+  settings:
+    gocritic:
+      enabled-tags: [diagnostic, performance]
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment # fields are ordered for readability
+        - shadow # "if err := ...; err != nil" is idiomatic
+    misspell:
+      locale: US
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+        - name: var-naming
+        - name: receiver-naming
+        - name: error-strings
+        - name: error-naming
+        - name: errorf
+        - name: indent-error-flow
+        - name: superfluous-else
+        - name: unexported-return
+        - name: unused-parameter
+        - name: redefines-builtin-id
+        - name: use-any
+
+  exclusions:
+    presets:
+      - std-error-handling
+    warn-unused: true
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes: [github.com/code19m/errx]

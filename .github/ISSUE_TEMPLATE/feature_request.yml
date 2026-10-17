@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an idea for errx.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you want to solve?
+      description: Describe your use case. errx is small on purpose, so please explain why this belongs in errx and not in your own code.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like errx to do?

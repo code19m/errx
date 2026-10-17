@@ -1,0 +1,7 @@
+# Test binaries and profiles
+*.test
+*.out
+
+# Local workspace files
+go.work
+go.work.sum

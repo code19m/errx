@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="584" viewBox="0 0 900 584" role="img" aria-labelledby="title desc">
+  <title id="title">How an error travels up</title>
+  <desc id="desc">The repository wraps a sentinel error and adds details. The service adds context to the message with Newf. The handler logs it once. The repository and the service each add one frame to the trace, and the log shows the message, kind, code, details and the whole trace.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .box { fill: #ffffff; stroke: #d0d7de; }
+    .final { fill: #f6f8fa; stroke: #d0d7de; }
+    .code-bg { fill: #f6f8fa; }
+    .text { fill: #1f2328; }
+    .muted { fill: #59636e; }
+    .add { fill: #1a7f37; }
+    .step { fill: #0969da; }
+    .step-text { fill: #ffffff; }
+    .line { stroke: #8c959f; fill: none; }
+    .head { fill: #8c959f; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .box { fill: #0d1117; stroke: #3d444d; }
+      .final { fill: #151b23; stroke: #3d444d; }
+      .code-bg { fill: #151b23; }
+      .text { fill: #f0f6fc; }
+      .muted { fill: #9198a1; }
+      .add { fill: #3fb950; }
+      .step { fill: #1f6feb; }
+      .line { stroke: #6e7681; }
+      .head { fill: #6e7681; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path class="head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="900" height="584" rx="12"/>
+
+  <!-- Step 1: repository -->
+  <rect class="box" x="24" y="24" width="852" height="112" rx="12"/>
+  <circle class="step" cx="52" cy="52" r="13"/>
+  <text class="step-text" x="52" y="57" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <text class="text mono" x="76" y="57" font-size="15" font-weight="600">repo.(*Repo).Get</text>
+  <rect class="code-bg" x="44" y="72" width="420" height="52" rx="6"/>
+  <text class="text mono" x="56" y="93" font-size="13">return errx.Wrap(ErrUserNotFound,</text>
+  <text class="text mono" x="88" y="113" font-size="13">errx.WithDetails(errx.Details{"user_id": id}))</text>
+  <text class="add" x="496" y="62" font-size="14"><tspan font-weight="700">+</tspan> code and kind from ErrUserNotFound</text>
+  <text class="add" x="496" y="88" font-size="14"><tspan font-weight="700">+</tspan> details: user_id = 42</text>
+  <text class="add" x="496" y="114" font-size="14"><tspan font-weight="700">+</tspan> trace: repo.go:19</text>
+
+  <path class="line" stroke-width="2" marker-end="url(#arrow)" d="M52 136 V164"/>
+  <text class="muted" x="66" y="155" font-size="13">returned to the caller</text>
+
+  <!-- Step 2: service -->
+  <rect class="box" x="24" y="168" width="852" height="112" rx="12"/>
+  <circle class="step" cx="52" cy="196" r="13"/>
+  <text class="step-text" x="52" y="201" font-size="14" font-weight="700" text-anchor="middle">2</text>
+  <text class="text mono" x="76" y="201" font-size="15" font-weight="600">service.(*Service).Profile</text>
+  <rect class="code-bg" x="44" y="216" width="420" height="52" rx="6"/>
+  <text class="text mono" x="56" y="237" font-size="13">return errx.Newf("load profile %d: %w",</text>
+  <text class="text mono" x="88" y="257" font-size="13">id, err)</text>
+  <text class="add" x="496" y="206" font-size="14"><tspan font-weight="700">+</tspan> message: "load profile 42: user not found"</text>
+  <text class="add" x="496" y="232" font-size="14"><tspan font-weight="700">+</tspan> trace: service.go:13</text>
+  <text class="muted" x="496" y="258" font-size="14">keeps the code, kind and details</text>
+
+  <path class="line" stroke-width="2" marker-end="url(#arrow)" d="M52 280 V308"/>
+  <text class="muted" x="66" y="299" font-size="13">returned to the caller</text>
+
+  <!-- Step 3: handler -->
+  <rect class="box" x="24" y="312" width="852" height="88" rx="12"/>
+  <circle class="step" cx="52" cy="340" r="13"/>
+  <text class="step-text" x="52" y="345" font-size="14" font-weight="700" text-anchor="middle">3</text>
+  <text class="text mono" x="76" y="345" font-size="15" font-weight="600">api.GetProfile</text>
+  <rect class="code-bg" x="44" y="358" width="420" height="30" rx="6"/>
+  <text class="text mono" x="56" y="378" font-size="13">slog.Error("request failed", "err", err)</text>
+  <text class="muted" x="496" y="378" font-size="14">logs the error once, at the top</text>
+
+  <path class="line" stroke-width="2" marker-end="url(#arrow)" d="M52 400 V428"/>
+  <text class="muted" x="66" y="419" font-size="13">what the log shows</text>
+
+  <!-- Result -->
+  <rect class="final" x="24" y="432" width="852" height="128" rx="12"/>
+  <text class="text" x="44" y="462" font-size="15" font-weight="600">The log record</text>
+  <text class="muted" x="44" y="490" font-size="14">message</text>
+  <text class="text" x="124" y="490" font-size="14">load profile 42: user not found</text>
+  <text class="muted" x="496" y="490" font-size="14">kind</text>
+  <text class="text mono" x="560" y="490" font-size="14">not_found</text>
+  <text class="muted" x="44" y="516" font-size="14">code</text>
+  <text class="text mono" x="124" y="516" font-size="14">USER_NOT_FOUND</text>
+  <text class="muted" x="496" y="516" font-size="14">details</text>
+  <text class="text mono" x="560" y="516" font-size="14">user_id = 42</text>
+  <text class="muted" x="44" y="542" font-size="14">trace</text>
+  <text class="text mono" x="124" y="542" font-size="14">repo.(*Repo).Get ← service.(*Service).Profile</text>
+</svg>
